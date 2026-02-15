@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sự trưởng thành</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(-45deg,#f3d9e2,#f7e9ef,#ffe4ec,#fbe9f1);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Background chuyển động */
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* Tiêu đề rơi xuống */
+h1{
+    font-size:36px;
+    margin-bottom:30px;
+    opacity:0;
+    transform:translateY(-40px);
+    transition:1s ease;
+}
+
+.show{
+    opacity:1 !important;
+    transform:translateY(0) !important;
+}
+
+.text{
+    font-size:22px;
+    line-height:1.8;
+    min-height:220px;
+}
+
+/* Nút tình yêu */
+button{
+    margin-top:40px;
+    padding:15px 40px;
+    border:none;
+    border-radius:40px;
+    background:#ff4d6d;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,77,109,0.4);
+    animation:pulse 2s infinite;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff2e55;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,77,109,0.6);}
+    70%{box-shadow:0 0 0 25px rgba(255,77,109,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,77,109,0);}
+}
+
+/* Tim bay */
+.heart{
+    position:absolute;
+    color:#ff6b81;
+    font-size:20px;
+    animation: floatUp linear infinite;
+    opacity:0.7;
+    z-index:0;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0.8;
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.8);
+        opacity:0;
+    }
+}
+
+/* Responsive */
+@media(max-width:480px){
+    h1{font-size:28px;}
+    .text{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="title">Sự trưởng thành</h1>
+
+    <div class="text" id="content"></div>
+
+    <button onclick="nextPage()">Tiếp tục</button>
+
+</div>
+
+<script>
+
+// Hiện tiêu đề
+window.onload = function(){
+    setTimeout(()=>{
+        document.getElementById("title").classList.add("show");
+    },500);
+
+    typeWriter();
+};
+
+// Nội dung chữ
+const textContent = `Nếu từng có điều gì khiến cậu phân vân,
+thì đó là vì tui còn đang học cách yêu cho trọn vẹn hơn.
+Nhưng tình cảm tui dành cho cậu
+chưa bao giờ là thử nghiệm.
+
+Tui yêu cậu bằng sự chân thành,
+thương cậu bằng tất cả sự dịu dàng mình có,
+và ở bên cậu bằng một sự nghiêm túc thật sự.
+
+Với tui, cậu chưa từng là một lựa chọn tạm thời,
+mà là người tui muốn giữ lâu dài.`;
+
+let i = 0;
+function typeWriter(){
+    if(i < textContent.length){
+        document.getElementById("content").innerHTML += textContent.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+
+// Tim bay nền
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*25+15+"px";
+    heart.style.animationDuration=Math.random()*4+4+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},8000);
+}
+setInterval(createHeart,500);
+
+// Chuyển trang mượt
+function nextPage(){
+    document.body.style.transition="1s";
+    document.body.style.opacity="0";
+    setTimeout(()=>{
+        window.location.href="trang6.html";
+    },1000);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cảm xúc thật của tui</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background: linear-gradient(-45deg,#f3d9e2,#f7e9ef,#ffe4ec,#fbe9f1);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+    padding:60px 20px;
+    overflow-x:hidden;
+    position:relative;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* ===== TITLE ===== */
+
+h1{
+    font-size:38px;
+    margin-bottom:40px;
+    opacity:0;
+    transform:translateY(-30px);
+    transition:1s ease;
+}
+
+.show{
+    opacity:1 !important;
+    transform:translateY(0) !important;
+}
+
+/* ===== TEXT ===== */
+
+.text{
+    font-size:22px;
+    line-height:1.8;
+    max-width:750px;
+    margin:0 auto 60px auto;
+    min-height:150px;
+}
+
+/* ===== GALLERY ===== */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.gallery img{
+    width:100%;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    opacity:0;
+    transform:translateY(40px) scale(0.9);
+    transition:1s ease;
+}
+
+.gallery img.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.round{ border-radius:30px; }
+.circle{
+    border-radius:50%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+}
+.soft{ border-radius:60px 15px 60px 15px; }
+
+.gallery img:hover{
+    transform:scale(1.07);
+}
+
+/* ===== BUTTON ===== */
+
+button{
+    margin-top:80px;
+    padding:18px 50px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 25px rgba(255,77,109,0.5);
+    animation:pulse 2s infinite;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff2e55;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,77,109,0.7);}
+    70%{box-shadow:0 0 0 25px rgba(255,77,109,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,77,109,0);}
+}
+
+/* ===== HEART FLOAT ===== */
+
+.heart{
+    position:absolute;
+    color:#ff6b81;
+    font-size:18px;
+    animation:floatUp linear infinite;
+    opacity:0.6;
+    z-index:0;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0.8;
+    }
+    100%{
+        transform:translateY(-300vh) scale(1);
+        opacity:0.8;
+    }
+}
+
+
+@media(max-width:480px){
+    h1{font-size:28px;}
+    .text{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="title">Cảm xúc thật của tui</h1>
+
+    <div class="text" id="content"></div>
+
+    <div class="gallery">
+        <img src="hinh/anh1.png" class="round">
+        <img src="hinh/anh2.jpg" class="circle">
+        <img src="hinh/anh3.png" class="soft">
+        <img src="hinh/anh4.jpg" class="round">
+        <img src="hinh/anh5.jpg" class="circle">
+    </div>
+
+    <button onclick="nextPage()">Tiếp tục</button>
+
+</div>
+
+<script>
+
+/* ===== Title xuất hiện ===== */
+window.onload = function(){
+    setTimeout(()=>{
+        document.getElementById("title").classList.add("show");
+    },500);
+
+    typeWriter();
+    showImages();
+};
+
+/* ===== Typewriter chữ ===== */
+
+const textContent = `Khi yêu cậu, tui yêu rất thật.
+
+Tui không nhìn ngó ai khác.
+Không muốn ai khác bước vào khoảng riêng tư đó.
+
+Những điều dịu dàng nhất,
+những điều riêng tư nhất...
+
+tui chỉ muốn dành cho một mình cậu. 💗`;
+
+let i = 0;
+function typeWriter(){
+    if(i < textContent.length){
+        document.getElementById("content").innerHTML += textContent.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+
+/* ===== Ảnh xuất hiện lần lượt ===== */
+
+function showImages(){
+    const images = document.querySelectorAll(".gallery img");
+    images.forEach((img,index)=>{
+        setTimeout(()=>{
+            img.classList.add("show");
+        }, 1500 + (index * 400));
+    });
+}
+
+/* ===== Tim bay ===== */
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    heart.style.animationDuration=Math.random()*4+4+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},8000);
+}
+setInterval(createHeart,500);
+
+/* ===== Chuyển trang fade ===== */
+
+function nextPage(){
+    document.body.style.transition="1s";
+    document.body.style.opacity="0";
+    setTimeout(()=>{
+        window.location.href="trang5.html";
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
